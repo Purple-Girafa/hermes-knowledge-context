@@ -1,0 +1,12 @@
+[lint]
+# Repo naming quirk, not a code issue: this plugin ships as a single
+# __init__.py under the dashed "hermes-plugin-kb-*" checkout directory, so
+# pep8-naming's N999 (invalid module name) fires on the directory itself.
+ignore = ["N999"]
+
+[lint.per-file-ignores]
+# The hook is fail-open by contract; the outermost except must stay broad.
+"__init__.py" = ["BLE001"]
+# Token fixtures are built at runtime (never committed as literals); FLY002
+# would rewrite the join into a string literal, so it is ignored for tests.
+"tests/*" = ["FLY002"]

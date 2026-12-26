@@ -1,0 +1,7 @@
+name: kb-prompt-context
+version: 0.4.8
+description: Auto-inject kb_search hits into each substantive Hermes turn, searched as the agent's own kb-mcp identity
+author: Purple Girafa
+license: Apache-2.0
+provides_hooks:
+  - pre_llm_call
